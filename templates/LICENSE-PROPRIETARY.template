@@ -1,0 +1,9 @@
+{{PROJECT_NAME}} — Proprietary License
+
+Copyright (c) {{YEAR}} {{COPYRIGHT_HOLDER}}. All rights reserved.
+
+This software and its source code are proprietary. No permission is granted
+to use, copy, modify, distribute, sublicense, or sell this software without
+prior written authorization from the copyright holder.
+
+Third-party components remain subject to their respective licenses.
