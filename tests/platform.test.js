@@ -267,7 +267,7 @@ test('Renovate automerge preset uses branch automerge with cooldown and manual g
   assert.equal(preset.dependencyDashboardApproval, true)
   assert.equal(preset.automerge, false)
   assert.equal(preset.platformAutomerge, false)
-  assert.deepEqual(preset.schedule, ['before 6am on monday'])
+  assert.deepEqual(preset.schedule, ['at any time'])
   assert.deepEqual(preset.automergeSchedule, ['at any time'])
   assert.equal(preset.internalChecksFilter, 'strict')
   assert.equal(preset.prCreation, 'not-pending')
@@ -278,6 +278,7 @@ test('Renovate automerge preset uses branch automerge with cooldown and manual g
   )
   assert.equal(nlabraziRule?.automerge, true)
   assert.equal(nlabraziRule?.automergeType, 'branch')
+  assert.equal(nlabraziRule?.groupSlug, 'automerge')
   assert.equal(nlabraziRule?.dependencyDashboardApproval, false)
   assert.equal(nlabraziRule?.minimumReleaseAge, '0 days')
   assert.ok(nlabraziRule?.excludePackageNames?.includes('@nlabrazi/config-playwright'))
@@ -287,12 +288,14 @@ test('Renovate automerge preset uses branch automerge with cooldown and manual g
   )
   assert.equal(patchRule?.automerge, true)
   assert.equal(patchRule?.automergeType, 'branch')
+  assert.equal(patchRule?.groupSlug, 'automerge')
   assert.equal(patchRule?.minimumReleaseAge, '3 days')
 
   const minorRule = preset.packageRules.find(
     (r) => r.matchUpdateTypes?.includes('minor') && r.automerge === true && !r.matchPackageNames,
   )
   assert.equal(minorRule?.automergeType, 'branch')
+  assert.equal(minorRule?.groupSlug, 'automerge')
   assert.equal(minorRule?.minimumReleaseAge, '3 days')
   assert.ok(minorRule?.matchCurrentVersion?.startsWith('!'))
 
