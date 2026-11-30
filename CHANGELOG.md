@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Consolidate all eligible Renovate automerge updates (`@nlabrazi/*` non-major excluding Playwright, plus third-party patches and `>= 1.0.0` minors) into a single `renovate/automerge` branch in `configs/renovate/automerge.json` to prevent multi-branch `stale` rebase cascades
+- Set `schedule` to `["at any time"]` in `configs/renovate/automerge.json` so execution cadence is controlled solely by the self-hosted `vps-renovate` systemd timers in `vps-infra`
+
 ## [v0.10.1] - 2026-11-26
 
 ### Fixed

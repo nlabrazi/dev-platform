@@ -278,7 +278,7 @@ export default defineNuxtConfig({
 #### 6. Renovate Presets ([`configs/renovate/base.json`](configs/renovate/base.json) & [`configs/renovate/automerge.json`](configs/renovate/automerge.json))
 
 - **`base.json`**: Targets `staging`, injects `@nlabrazi:registry=https://npm.pkg.github.com/`, requires Dependency Dashboard approval by default, groups `@nlabrazi/*` updates together, and groups remaining non-major updates to reduce PR noise.
-- **`automerge.json`** *(opt-in)*: Adds weekly branch automerge (`before 6am on monday`) directly into `staging` for safe internal `@nlabrazi/*` non-major updates (excluding `@nlabrazi/config-playwright`), third-party patches, and third-party `>= 1.0.0` minors after a 3-day cooldown, while keeping majors, `0.x` minors, Docker images, runtime managers, and Playwright manual.
+- **`automerge.json`** *(opt-in for self-hosted Renovate)*: Consolidates all eligible safe updates (`@nlabrazi/*` non-major excluding `@nlabrazi/config-playwright` with 0-day age, third-party patches, and third-party `>= 1.0.0` minors after a 3-day cooldown) into a **single `renovate/automerge` branch** merged directly into `staging` via fast-forward after Jenkins CI passes, while keeping majors, `0.x` minors, Docker images, runtime managers, and Playwright manual. Execution timing (`Mon/Thu 04:00 / 05:00 / 06:00 Europe/Paris`) is controlled solely by the self-hosted `vps-renovate` systemd timers in `vps-infra`.
 
 ```json
 {
