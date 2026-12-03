@@ -1,6 +1,6 @@
 {
   "name": "@nlabrazi/config-playwright",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared Playwright E2E configuration helper and bundled Playwright test runner",
   "type": "module",
   "main": "./index.js",
@@ -24,6 +24,6 @@
     "registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
-    "@playwright/test": "^1.63.0"
+    "@playwright/test": "^1.65.2"
   }
 }
