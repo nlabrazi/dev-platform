@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Pin `"constraints": { "npm": "^11.20.0" }` in `configs/renovate/base.json` so self-hosted Renovate uses npm 11 (aligned with Jenkins `node:26`) instead of auto-upgrading to `npm@12.x`, preventing Arborist lockfile desyncs (`EUSAGE` missing nested dependencies) and `EALLOWREMOTE` regressions
+
+## [v0.12.0] - 2026-12-07
+
 ### Added
 
 - Add `configs/renovate/automerge-python.json` opt-in preset whitelisting `pip_requirements` minor (`>= 1.0.0`) and patch updates for pure Python repositories with full CI coverage

@@ -250,6 +250,7 @@ test('Renovate base preset defines @nlabrazi and vitest grouping, rangeStrategy 
   assert.equal(preset.dependencyDashboard, true)
   assert.equal(preset.dependencyDashboardApproval, true)
   assert.equal(preset.rangeStrategy, 'bump')
+  assert.equal(preset.constraints?.npm, '^11.20.0')
   assert.equal(preset.automerge, false)
   assert.equal(preset.npmrc, '@nlabrazi:registry=https://npm.pkg.github.com/\nallow-remote=all')
   assert.ok(Array.isArray(preset.packageRules))
