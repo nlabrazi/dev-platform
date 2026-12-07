@@ -242,24 +242,53 @@ test('@nlabrazi/config-playwright handles CI, external URLs, fallbacks and overr
   }
 })
 
-test('Renovate base preset defines @nlabrazi grouping, central npmrc, and staging base branch', () => {
+test('Renovate base preset defines @nlabrazi and vitest grouping, rangeStrategy bump, central npmrc, and staging base branch', () => {
   const presetPath = path.join(rootDir, 'configs/renovate/base.json')
   const preset = JSON.parse(fs.readFileSync(presetPath, 'utf8'))
 
   assert.deepEqual(preset.baseBranchPatterns, ['staging'])
   assert.equal(preset.dependencyDashboard, true)
   assert.equal(preset.dependencyDashboardApproval, true)
+  assert.equal(preset.rangeStrategy, 'bump')
   assert.equal(preset.automerge, false)
   assert.equal(preset.npmrc, '@nlabrazi:registry=https://npm.pkg.github.com/\nallow-remote=all')
   assert.ok(Array.isArray(preset.packageRules))
   assert.ok(preset.packageRules.some((rule) => rule.matchPackageNames?.includes('@nlabrazi/**')))
+  assert.ok(
+    preset.packageRules.some(
+      (rule) =>
+        rule.matchPackageNames?.includes('vitest') &&
+        rule.matchPackageNames?.includes('@vitest/**') &&
+        rule.groupSlug === 'vitest',
+    ),
+  )
 
   const repoRenovatePath = path.join(rootDir, 'renovate.json')
   const repoRenovate = JSON.parse(fs.readFileSync(repoRenovatePath, 'utf8'))
   assert.equal(repoRenovate.rangeStrategy, 'bump')
+  assert.ok(
+    repoRenovate.packageRules?.some(
+      (rule) =>
+        rule.matchFileNames?.includes('packages/*/package.json') &&
+        Array.isArray(rule.bumpVersions) &&
+        rule.bumpVersions.length > 0,
+    ),
+  )
 })
 
-test('Renovate automerge preset uses branch automerge with cooldown and manual guards', () => {
+test('@nlabrazi/config-vitest declares vitest and optional coverage provider as peerDependencies', () => {
+  const pkgPath = path.join(rootDir, 'packages/config-vitest/package.json')
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
+
+  assert.equal(pkg.version, '0.3.0')
+  assert.equal(pkg.dependencies?.vitest, undefined)
+  assert.equal(pkg.dependencies?.['@vitest/coverage-v8'], undefined)
+  assert.ok(pkg.peerDependencies?.vitest)
+  assert.ok(pkg.peerDependencies?.['@vitest/coverage-v8'])
+  assert.equal(pkg.peerDependenciesMeta?.['@vitest/coverage-v8']?.optional, true)
+})
+
+test('Renovate automerge preset uses strict npm whitelist with cooldown and manual guards', () => {
   const presetPath = path.join(rootDir, 'configs/renovate/automerge.json')
   const preset = JSON.parse(fs.readFileSync(presetPath, 'utf8'))
 
@@ -273,6 +302,12 @@ test('Renovate automerge preset uses branch automerge with cooldown and manual g
   assert.equal(preset.prCreation, 'not-pending')
   assert.ok(Array.isArray(preset.packageRules))
 
+  const automergeRules = preset.packageRules.filter((r) => r.automerge === true)
+  assert.equal(automergeRules.length, 3)
+  assert.ok(
+    automergeRules.every((r) => r.matchManagers?.length === 1 && r.matchManagers[0] === 'npm'),
+  )
+
   const nlabraziRule = preset.packageRules.find((r) =>
     r.matchPackageNames?.includes('@nlabrazi/**'),
   )
@@ -281,7 +316,7 @@ test('Renovate automerge preset uses branch automerge with cooldown and manual g
   assert.equal(nlabraziRule?.groupSlug, 'automerge')
   assert.equal(nlabraziRule?.dependencyDashboardApproval, false)
   assert.equal(nlabraziRule?.minimumReleaseAge, '0 days')
-  assert.ok(nlabraziRule?.excludePackageNames?.includes('@nlabrazi/config-playwright'))
+  assert.equal(nlabraziRule?.excludePackageNames, undefined)
 
   const patchRule = preset.packageRules.find(
     (r) => r.matchUpdateTypes?.length === 1 && r.matchUpdateTypes[0] === 'patch',
@@ -301,8 +336,49 @@ test('Renovate automerge preset uses branch automerge with cooldown and manual g
 
   const guardRules = preset.packageRules.filter((r) => r.automerge === false)
   assert.ok(guardRules.some((r) => r.matchUpdateTypes?.includes('major')))
+  assert.ok(
+    guardRules.some(
+      (r) =>
+        r.matchPackageNames?.includes('vitest') &&
+        r.matchUpdateTypes?.includes('major') &&
+        r.groupSlug === 'vitest',
+    ),
+  )
   assert.ok(guardRules.some((r) => r.matchManagers?.includes('dockerfile')))
+  assert.ok(guardRules.some((r) => r.matchManagers?.includes('gradle')))
   assert.ok(guardRules.some((r) => r.matchManagers?.includes('gradle-wrapper')))
-  assert.ok(guardRules.some((r) => r.matchPackageNames?.includes('/playwright/')))
-  assert.ok(guardRules.every((r) => r.dependencyDashboardApproval === true && r.groupName === null))
+  assert.ok(guardRules.some((r) => r.matchManagers?.includes('pip_requirements')))
+  assert.ok(guardRules.some((r) => r.matchPackageNames?.includes('@playwright/**')))
+  assert.ok(
+    guardRules.every(
+      (r) =>
+        r.dependencyDashboardApproval === true &&
+        (r.groupName === null || r.groupSlug === 'vitest'),
+    ),
+  )
+})
+
+test('Renovate automerge-python preset whitelists pip_requirements only', () => {
+  const presetPath = path.join(rootDir, 'configs/renovate/automerge-python.json')
+  const preset = JSON.parse(fs.readFileSync(presetPath, 'utf8'))
+
+  assert.equal(preset.dependencyDashboard, true)
+  assert.equal(preset.dependencyDashboardApproval, true)
+  assert.equal(preset.automerge, false)
+  assert.equal(preset.platformAutomerge, false)
+  assert.equal(preset.internalChecksFilter, 'strict')
+  assert.equal(preset.prCreation, 'not-pending')
+
+  const automergeRules = preset.packageRules.filter((r) => r.automerge === true)
+  assert.equal(automergeRules.length, 2)
+  assert.ok(
+    automergeRules.every(
+      (r) =>
+        r.matchManagers?.length === 1 &&
+        r.matchManagers[0] === 'pip_requirements' &&
+        r.automergeType === 'branch' &&
+        r.groupSlug === 'automerge' &&
+        r.minimumReleaseAge === '3 days',
+    ),
+  )
 })

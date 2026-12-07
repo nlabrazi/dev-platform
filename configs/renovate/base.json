@@ -4,6 +4,7 @@
   "baseBranchPatterns": ["staging"],
   "dependencyDashboard": true,
   "dependencyDashboardApproval": true,
+  "rangeStrategy": "bump",
   "timezone": "Europe/Paris",
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
@@ -17,9 +18,16 @@
       "groupSlug": "dev-platform"
     },
     {
+      "description": "Group vitest and @vitest/* packages together (including majors) so runner and coverage stay aligned",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["vitest", "@vitest/**"],
+      "groupName": "vitest packages",
+      "groupSlug": "vitest"
+    },
+    {
       "description": "Group all non-major updates together to reduce PR noise",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
-      "excludePackageNames": ["@nlabrazi/**"],
+      "excludePackageNames": ["@nlabrazi/**", "vitest", "@vitest/**"],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch"
     }

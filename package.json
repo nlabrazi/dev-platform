@@ -18,5 +18,8 @@
     "test": "node --test tests/*.test.js",
     "test:coverage": "node --test --experimental-test-coverage tests/*.test.js",
     "pack:check": "npm pack --workspaces --dry-run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   }
 }

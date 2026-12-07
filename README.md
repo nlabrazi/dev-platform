@@ -162,6 +162,7 @@ Current repository structure:
 dev-platform/
 ├── configs/
 │   └── renovate/
+│       ├── automerge-python.json
 │       ├── automerge.json
 │       └── base.json
 ├── docs/
@@ -211,7 +212,7 @@ dev-platform/
 └── .nvmrc
 ```
 
-#### 1. `@nlabrazi/config-biome` (`0.2.0`)
+#### 1. `@nlabrazi/config-biome` (`0.2.1`)
 
 Shared Biome v2 configuration with 2-space indentation, 100-character line width, single quotes, `asNeeded` semicolons, Git VCS integration, recommended lint rules, import organization, and `.vue` overrides. Bundles `@biomejs/biome`.
 
@@ -231,9 +232,9 @@ Shared TypeScript configurations (`base.json`, `node.json`, `nuxt.json`) bundlin
 }
 ```
 
-#### 3. `@nlabrazi/config-vitest` (`0.2.4`)
+#### 3. `@nlabrazi/config-vitest` (`0.3.0`)
 
-Shared Vitest configuration helper (`defineSharedVitestConfig` and `createSharedCoverageConfig`) with Nuxt/Vue path aliases (`~`, `@`, `~~`, `@@`, `#shared`, `#server`), standard test and V8 coverage exclusions, coverage threshold support, and bundled `vitest`, `@vitest/coverage-v8`, `@vitejs/plugin-vue`, `@vue/test-utils`, and `happy-dom`.
+Shared Vitest configuration helper (`defineSharedVitestConfig` and `createSharedCoverageConfig`) with Nuxt/Vue path aliases (`~`, `@`, `~~`, `@@`, `#shared`, `#server`), standard test and V8 coverage exclusions, coverage threshold support, and bundled `@vitejs/plugin-vue`, `@vue/test-utils`, and `happy-dom`. Declares `vitest` (`^5.0.0`) and optional `@vitest/coverage-v8` (`^5.0.0`) as `peerDependencies` so consumers avoid npm hoisting mismatches.
 
 ```ts
 import { defineSharedVitestConfig } from '@nlabrazi/config-vitest'
@@ -246,7 +247,7 @@ export default defineSharedVitestConfig({
 })
 ```
 
-#### 4. `@nlabrazi/config-playwright` (`0.1.0`)
+#### 4. `@nlabrazi/config-playwright` (`0.1.1`)
 
 Shared Playwright configuration helper with unified local dev server vs CI behavior, optional mobile viewports (`mobile: true`), and bundled `@playwright/test`.
 
@@ -275,10 +276,11 @@ export default defineNuxtConfig({
 })
 ```
 
-#### 6. Renovate Presets ([`configs/renovate/base.json`](configs/renovate/base.json) & [`configs/renovate/automerge.json`](configs/renovate/automerge.json))
+#### 6. Renovate Presets ([`configs/renovate/base.json`](configs/renovate/base.json), [`configs/renovate/automerge.json`](configs/renovate/automerge.json) & [`configs/renovate/automerge-python.json`](configs/renovate/automerge-python.json))
 
-- **`base.json`**: Targets `staging`, injects `@nlabrazi:registry=https://npm.pkg.github.com/` and `allow-remote=all` (workaround for npm 12 `EALLOWREMOTE` on registry packages declaring `bundleDependencies`), requires Dependency Dashboard approval by default, groups `@nlabrazi/*` updates together, and groups remaining non-major updates to reduce PR noise.
-- **`automerge.json`** *(opt-in for self-hosted Renovate)*: Consolidates all eligible safe updates (`@nlabrazi/*` non-major excluding `@nlabrazi/config-playwright` with 0-day age, third-party patches, and third-party `>= 1.0.0` minors after a 3-day cooldown) into a **single `renovate/automerge` branch** merged directly into `staging` via fast-forward after Jenkins CI passes, while keeping majors, `0.x` minors, Docker images, runtime managers, Gradle wrappers, and Playwright manual. Execution timing (`Mon/Thu 04:00 / 05:00 / 06:00 Europe/Paris`) is controlled solely by the self-hosted `vps-renovate` systemd timers in `vps-infra`.
+- **`base.json`**: Targets `staging`, sets `rangeStrategy: "bump"` (keeping `package.json` aligned with `package-lock.json`), injects `@nlabrazi:registry=https://npm.pkg.github.com/` and `allow-remote=all` (workaround for npm 12 `EALLOWREMOTE` on registry packages declaring `bundleDependencies`), requires Dependency Dashboard approval by default, groups `@nlabrazi/*` updates together, groups `vitest`/`@vitest/*` updates together (including majors), and groups remaining non-major updates to reduce PR noise.
+- **`automerge.json`** *(opt-in for Node/Nuxt apps)*: Strict `npm` whitelist consolidating eligible safe updates (`@nlabrazi/*` non-major including `@nlabrazi/config-playwright` with 0-day age, third-party npm patches, and third-party npm `>= 1.0.0` minors after a 3-day cooldown) into a **single `renovate/automerge` branch** merged directly into `staging` via fast-forward after Jenkins CI passes. All non-npm ecosystems (Gradle/Android, Python, Docker, runtimes, GitHub Actions), majors, `0.x` third-party minors, and direct `@playwright/**` packages remain strictly manual.
+- **`automerge-python.json`** *(opt-in for pure Python repos with full CI coverage)*: Whitelists `pip_requirements` patches and `>= 1.0.0` minors (3-day cooldown) into `renovate/automerge` while keeping `0.x` minors, majors, Docker, runtimes, and GitHub Actions manual. Execution timing (`Mon/Thu 04:00 / 05:00 / 06:00 Europe/Paris`) is controlled solely by the self-hosted `vps-renovate` systemd timers in `vps-infra`.
 
 ```json
 {

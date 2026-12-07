@@ -1,5 +1,21 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>nlabrazi/dev-platform//configs/renovate/base"],
-  "rangeStrategy": "bump"
+  "rangeStrategy": "bump",
+  "packageRules": [
+    {
+      "description": "Automatically bump workspace package patch version when a bundled non-major dependency is updated",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["packages/*/package.json"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "bumpVersions": [
+        {
+          "name": "Bump @nlabrazi/* package patch version for auto-publish on master",
+          "filePatterns": ["{{packageFileDir}}/package.json"],
+          "matchStrings": ["\"version\":\\s*\"(?<version>[^\"]+)\""],
+          "bumpType": "patch"
+        }
+      ]
+    }
+  ]
 }
