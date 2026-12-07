@@ -85,6 +85,14 @@
       "groupSlug": null,
       "dependencyDashboardApproval": true,
       "automerge": false
+    },
+    {
+      "description": "Keep Gradle wrapper updates manual (updating gradle-wrapper.jar requires unsafe gradlew execution)",
+      "matchManagers": ["gradle-wrapper"],
+      "groupName": null,
+      "groupSlug": null,
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ]
 }

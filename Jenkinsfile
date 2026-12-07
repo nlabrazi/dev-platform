@@ -1,44 +1,55 @@
 @Library('nabster-ci') _
 
 pipeline {
-    agent {
-        docker {
-            image 'node:26'
-        }
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
     }
 
     stages {
         stage('Notify start') {
             steps {
                 notifyTelegram('started')
+                sh 'rm -rf .security-reports'
             }
         }
 
-        stage('Install') {
-            steps {
-                sh 'npm ci'
+        stage('Node CI') {
+            agent {
+                docker {
+                    image 'node:26'
+                    reuseNode true
+                }
             }
-        }
 
-        stage('Validate Biome config') {
-            steps {
-                sh 'npm run check'
-            }
-        }
+            stages {
+                stage('Install') {
+                    steps {
+                        sh 'npm ci'
+                    }
+                }
 
-        stage('Unit tests') {
-            steps {
-                sh 'npm test'
-            }
-        }
+                stage('Validate Biome config') {
+                    steps {
+                        sh 'npm run check'
+                    }
+                }
 
-        stage('Validate packages') {
-            steps {
-                sh 'npm run pack:check'
-            }
-        }
+                stage('Unit tests') {
+                    steps {
+                        sh 'npm test'
+                    }
+                }
 
-        stage('Publish packages') {
+                stage('Validate packages') {
+                    steps {
+                        sh 'npm run pack:check'
+                    }
+                }
+
+                stage('Publish packages') {
             when {
                 branch 'master'
             }
@@ -141,6 +152,14 @@ pipeline {
                         }
                     }
                 }
+            }
+        }
+            }
+        }
+
+        stage('Security scan') {
+            steps {
+                securityScan()
             }
         }
     }

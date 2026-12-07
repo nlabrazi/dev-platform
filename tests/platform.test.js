@@ -250,7 +250,7 @@ test('Renovate base preset defines @nlabrazi grouping, central npmrc, and stagin
   assert.equal(preset.dependencyDashboard, true)
   assert.equal(preset.dependencyDashboardApproval, true)
   assert.equal(preset.automerge, false)
-  assert.equal(preset.npmrc, '@nlabrazi:registry=https://npm.pkg.github.com/')
+  assert.equal(preset.npmrc, '@nlabrazi:registry=https://npm.pkg.github.com/\nallow-remote=all')
   assert.ok(Array.isArray(preset.packageRules))
   assert.ok(preset.packageRules.some((rule) => rule.matchPackageNames?.includes('@nlabrazi/**')))
 
@@ -302,6 +302,7 @@ test('Renovate automerge preset uses branch automerge with cooldown and manual g
   const guardRules = preset.packageRules.filter((r) => r.automerge === false)
   assert.ok(guardRules.some((r) => r.matchUpdateTypes?.includes('major')))
   assert.ok(guardRules.some((r) => r.matchManagers?.includes('dockerfile')))
+  assert.ok(guardRules.some((r) => r.matchManagers?.includes('gradle-wrapper')))
   assert.ok(guardRules.some((r) => r.matchPackageNames?.includes('/playwright/')))
   assert.ok(guardRules.every((r) => r.dependencyDashboardApproval === true && r.groupName === null))
 })
