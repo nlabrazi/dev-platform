@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add `configs/renovate/automerge-python.json` opt-in preset whitelisting `pip_requirements` minor (`>= 1.0.0`) and patch updates for pure Python repositories with full CI coverage
+- Add `bumpVersions` rule in `dev-platform/renovate.json` to automatically increment workspace package patch versions when bundled non-major dependencies are updated
+
+### Changed
+
+- Release `@nlabrazi/config-vitest` `0.3.0`: move `vitest` (`^5.0.0`) and optional `@vitest/coverage-v8` (`^5.0.0`) to `peerDependencies` to eliminate npm hoisting mismatches in consumer apps
+- Set `"rangeStrategy": "bump"` and add a `vitest`/`@vitest/**` grouping rule (including majors) in `configs/renovate/base.json` so `package.json` stays synchronized with `package-lock.json`
+- Refactor `configs/renovate/automerge.json` into a strict `npm` whitelist (re-enabling `@nlabrazi/config-playwright` now backed by dynamic `runPlaywrightE2e` in `nabster-ci`, while keeping Gradle/Android, Python, Docker, runtimes, GitHub Actions, majors, and third-party `0.x` minors manual)
+
+## [v0.11.2] - 2026-12-07
+
 ### Changed
 
 - Bump `@nlabrazi/config-biome` to `0.2.1` (`@biomejs/biome` `^2.6.10`), `@nlabrazi/config-playwright` to `0.1.1` (`@playwright/test` `^1.65.2`), and `@nlabrazi/config-vitest` to `0.2.5` (`@vitejs/plugin-vue` `^6.1.1`, `vitest` / `@vitest/coverage-v8` `^5.1.2`)

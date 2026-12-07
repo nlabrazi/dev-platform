@@ -1,7 +1,7 @@
 {
   "name": "@nlabrazi/config-vitest",
-  "version": "0.2.5",
-  "description": "Shared Vitest configuration helper with Nuxt/Vue aliases and bundled test runner dependencies",
+  "version": "0.3.0",
+  "description": "Shared Vitest configuration helper with Nuxt/Vue aliases and standard coverage defaults",
   "type": "module",
   "main": "./index.js",
   "types": "./index.d.ts",
@@ -25,9 +25,16 @@
   },
   "dependencies": {
     "@vitejs/plugin-vue": "^6.1.1",
-    "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "happy-dom": "^21.0.4",
-    "vitest": "^5.1.2"
+    "happy-dom": "^21.0.4"
+  },
+  "peerDependencies": {
+    "vitest": "^5.0.0",
+    "@vitest/coverage-v8": "^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@vitest/coverage-v8": {
+      "optional": true
+    }
   }
 }

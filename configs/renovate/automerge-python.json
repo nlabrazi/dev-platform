@@ -1,0 +1,70 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "dependencyDashboard": true,
+  "dependencyDashboardApproval": true,
+  "automerge": false,
+  "platformAutomerge": false,
+  "schedule": ["at any time"],
+  "automergeSchedule": ["at any time"],
+  "internalChecksFilter": "strict",
+  "prCreation": "not-pending",
+  "packageRules": [
+    {
+      "description": "Automerge safe Python pip_requirements patch updates (including 0.x) after a 3-day cooldown on repos with full Python CI",
+      "matchManagers": ["pip_requirements"],
+      "matchUpdateTypes": ["patch"],
+      "groupName": "safe minor and patch dependencies",
+      "groupSlug": "automerge",
+      "minimumReleaseAge": "3 days",
+      "dependencyDashboardApproval": false,
+      "automerge": true,
+      "automergeType": "branch"
+    },
+    {
+      "description": "Automerge safe Python pip_requirements minor updates (>= 1.0.0) after a 3-day cooldown on repos with full Python CI",
+      "matchManagers": ["pip_requirements"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "!/^[~^]?v?0\\./",
+      "groupName": "safe minor and patch dependencies",
+      "groupSlug": "automerge",
+      "minimumReleaseAge": "3 days",
+      "dependencyDashboardApproval": false,
+      "automerge": true,
+      "automergeType": "branch"
+    },
+    {
+      "description": "Keep 0.x Python minor updates manual and outside the automerge group",
+      "matchManagers": ["pip_requirements"],
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^[~^]?v?0\\./",
+      "groupName": null,
+      "groupSlug": null,
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Keep major, pin, and digest updates manual and outside any automerge group",
+      "matchUpdateTypes": ["major", "pin", "digest"],
+      "groupName": null,
+      "groupSlug": null,
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Keep Docker, runtimes, and GitHub Actions manual",
+      "matchManagers": ["dockerfile", "docker-compose", "pyenv", "github-actions"],
+      "groupName": null,
+      "groupSlug": null,
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Keep Docker and runtime datasources manual",
+      "matchDatasources": ["docker", "python-version"],
+      "groupName": null,
+      "groupSlug": null,
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    }
+  ]
+}

@@ -10,9 +10,9 @@
   "prCreation": "not-pending",
   "packageRules": [
     {
-      "description": "Automerge safe internal @nlabrazi non-major updates directly into staging in the single automerge group",
+      "description": "Automerge safe internal @nlabrazi non-major npm updates (including config-playwright, dynamically matched in nabster-ci) directly into staging",
+      "matchManagers": ["npm"],
       "matchPackageNames": ["@nlabrazi/**"],
-      "excludePackageNames": ["@nlabrazi/config-playwright"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "safe minor and patch dependencies",
       "groupSlug": "automerge",
@@ -22,7 +22,8 @@
       "automergeType": "branch"
     },
     {
-      "description": "Automerge safe third-party patch updates (including 0.x) after a 3-day cooldown in the single automerge group",
+      "description": "Automerge safe third-party npm patch updates (including 0.x) after a 3-day cooldown in the single automerge group",
+      "matchManagers": ["npm"],
       "matchUpdateTypes": ["patch"],
       "excludePackageNames": ["@nlabrazi/**"],
       "groupName": "safe minor and patch dependencies",
@@ -33,7 +34,8 @@
       "automergeType": "branch"
     },
     {
-      "description": "Automerge safe third-party minor updates (>= 1.0.0) after a 3-day cooldown in the single automerge group",
+      "description": "Automerge safe third-party npm minor updates (>= 1.0.0) after a 3-day cooldown in the single automerge group",
+      "matchManagers": ["npm"],
       "matchUpdateTypes": ["minor"],
       "matchCurrentVersion": "!/^[~^]?v?0\\./",
       "excludePackageNames": ["@nlabrazi/**"],
@@ -45,7 +47,8 @@
       "automergeType": "branch"
     },
     {
-      "description": "Keep third-party 0.x minor updates manual and outside the automerge group",
+      "description": "Keep third-party 0.x npm minor updates manual and outside the automerge group",
+      "matchManagers": ["npm"],
       "matchUpdateTypes": ["minor"],
       "matchCurrentVersion": "/^[~^]?v?0\\./",
       "excludePackageNames": ["@nlabrazi/**"],
@@ -57,14 +60,51 @@
     {
       "description": "Keep major, pin, and digest updates manual and outside any automerge group",
       "matchUpdateTypes": ["major", "pin", "digest"],
+      "excludePackageNames": ["vitest", "@vitest/**"],
       "groupName": null,
       "groupSlug": null,
       "dependencyDashboardApproval": true,
       "automerge": false
     },
     {
-      "description": "Keep Docker images and runtime managers manual and outside the automerge group",
-      "matchManagers": ["dockerfile", "docker-compose", "nvm", "nodenv", "pyenv"],
+      "description": "Keep vitest and @vitest/* major updates manual and grouped together",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["vitest", "@vitest/**"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "vitest packages",
+      "groupSlug": "vitest",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Keep direct third-party Playwright and core runtime packages manual (Playwright updates flow through @nlabrazi/config-playwright)",
+      "matchPackageNames": [
+        "@playwright/**",
+        "playwright",
+        "playwright-core",
+        "node",
+        "python",
+        "postgres"
+      ],
+      "groupName": null,
+      "groupSlug": null,
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Keep non-npm ecosystems (Docker, runtimes, Gradle/Android, Python, GitHub Actions) manual by default unless explicitly opted in",
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose",
+        "nvm",
+        "nodenv",
+        "pyenv",
+        "gradle",
+        "gradle-wrapper",
+        "pip_requirements",
+        "pep621",
+        "github-actions"
+      ],
       "groupName": null,
       "groupSlug": null,
       "dependencyDashboardApproval": true,
@@ -73,22 +113,6 @@
     {
       "description": "Keep Docker and runtime datasources manual and outside the automerge group",
       "matchDatasources": ["docker", "node-version", "python-version"],
-      "groupName": null,
-      "groupSlug": null,
-      "dependencyDashboardApproval": true,
-      "automerge": false
-    },
-    {
-      "description": "Keep Playwright and core runtime packages manual (must stay aligned with CI images)",
-      "matchPackageNames": ["/playwright/", "node", "python", "postgres"],
-      "groupName": null,
-      "groupSlug": null,
-      "dependencyDashboardApproval": true,
-      "automerge": false
-    },
-    {
-      "description": "Keep Gradle wrapper updates manual (updating gradle-wrapper.jar requires unsafe gradlew execution)",
-      "matchManagers": ["gradle-wrapper"],
       "groupName": null,
       "groupSlug": null,
       "dependencyDashboardApproval": true,
