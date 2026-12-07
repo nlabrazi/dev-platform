@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Bump `@nlabrazi/config-biome` to `0.2.1` (`@biomejs/biome` `^2.6.10`), `@nlabrazi/config-playwright` to `0.1.1` (`@playwright/test` `^1.65.2`), and `@nlabrazi/config-vitest` to `0.2.5` (`@vitejs/plugin-vue` `^6.1.1`, `vitest` / `@vitest/coverage-v8` `^5.1.2`)
+- Exclude `gradle-wrapper` updates from `configs/renovate/automerge.json` so Gradle wrapper bumps remain manual instead of updating `gradle-wrapper.properties` without regenerating `gradle-wrapper.jar`
+
+### Fixed
+
+- Add `allow-remote=all` to `npmrc` in `configs/renovate/base.json` to prevent npm 12 `EALLOWREMOTE` lockfile failures on registry packages declaring `bundleDependencies` (such as `@parcel/watcher-wasm` pulled by Nuxt 4)
 
 ## [v0.11.1] - 2026-11-30
 
