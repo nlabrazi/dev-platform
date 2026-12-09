@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Pin `"constraints": { "npm": "^11.20.0" }` in `configs/renovate/base.json` so self-hosted Renovate uses npm 11 (aligned with Jenkins `node:26`) instead of auto-upgrading to `npm@12.x`, preventing Arborist lockfile desyncs (`EUSAGE` missing nested dependencies) and `EALLOWREMOTE` regressions
+- Ignore `minor`/`patch` updates for `node` across `docker` and `node-version` datasources in `configs/renovate/base.json` so `rangeStrategy: "bump"` does not spam `26` → `26.x.y` updates on major-only `Dockerfile` tags, `.nvmrc`, or `engines.node`
+- Disable Renovate bumps on `peerDependencies` in `dev-platform/renovate.json` to preserve intentionally broad compatibility ranges in `@nlabrazi/*` shared packages (`vitest ^5.0.0`, `nuxt >=4.0.0`)
 
 ## [v0.12.0] - 2026-12-07
 

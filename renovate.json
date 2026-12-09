@@ -16,6 +16,12 @@
           "bumpType": "patch"
         }
       ]
+    },
+    {
+      "description": "Keep intentionally broad peerDependencies ranges untouched in shared @nlabrazi/* packages",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["peerDependencies"],
+      "enabled": false
     }
   ]
 }

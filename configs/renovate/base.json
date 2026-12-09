@@ -33,6 +33,13 @@
       "excludePackageNames": ["@nlabrazi/**", "vitest", "@vitest/**"],
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch"
+    },
+    {
+      "description": "Track Node.js runtime updates on major versions only (ignore minor/patch bumps on Dockerfile, .nvmrc, and engines.node)",
+      "matchDatasources": ["docker", "node-version"],
+      "matchPackageNames": ["node"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "enabled": false
     }
   ]
 }
