@@ -263,6 +263,17 @@ test('Renovate base preset defines @nlabrazi and vitest grouping, rangeStrategy 
         rule.groupSlug === 'vitest',
     ),
   )
+  assert.ok(
+    preset.packageRules.some(
+      (rule) =>
+        rule.matchDatasources?.includes('docker') &&
+        rule.matchDatasources?.includes('node-version') &&
+        rule.matchPackageNames?.includes('node') &&
+        rule.matchUpdateTypes?.includes('minor') &&
+        rule.matchUpdateTypes?.includes('patch') &&
+        rule.enabled === false,
+    ),
+  )
 
   const repoRenovatePath = path.join(rootDir, 'renovate.json')
   const repoRenovate = JSON.parse(fs.readFileSync(repoRenovatePath, 'utf8'))
@@ -273,6 +284,14 @@ test('Renovate base preset defines @nlabrazi and vitest grouping, rangeStrategy 
         rule.matchFileNames?.includes('packages/*/package.json') &&
         Array.isArray(rule.bumpVersions) &&
         rule.bumpVersions.length > 0,
+    ),
+  )
+  assert.ok(
+    repoRenovate.packageRules?.some(
+      (rule) =>
+        rule.matchManagers?.includes('npm') &&
+        rule.matchDepTypes?.includes('peerDependencies') &&
+        rule.enabled === false,
     ),
   )
 })
