@@ -252,6 +252,20 @@ test('Renovate base preset defines @nlabrazi and vitest grouping, rangeStrategy 
   assert.equal(preset.rangeStrategy, 'bump')
   assert.equal(preset.constraints?.npm, '^11.20.0')
   assert.equal(preset.automerge, false)
+  assert.deepEqual(preset.lockFileMaintenance, {
+    enabled: true,
+    schedule: ['at any time'],
+    automerge: false,
+    dependencyDashboardApproval: true,
+  })
+  assert.deepEqual(preset.vulnerabilityAlerts, {
+    enabled: true,
+    automerge: false,
+    dependencyDashboardApproval: false,
+    minimumReleaseAge: null,
+    prCreation: 'immediate',
+    labels: ['security'],
+  })
   assert.equal(preset.npmrc, '@nlabrazi:registry=https://npm.pkg.github.com/\nallow-remote=all')
   assert.ok(Array.isArray(preset.packageRules))
   assert.ok(preset.packageRules.some((rule) => rule.matchPackageNames?.includes('@nlabrazi/**')))
@@ -344,14 +358,14 @@ test('Renovate automerge preset uses strict npm whitelist with cooldown and manu
   assert.equal(patchRule?.automerge, true)
   assert.equal(patchRule?.automergeType, 'branch')
   assert.equal(patchRule?.groupSlug, 'automerge')
-  assert.equal(patchRule?.minimumReleaseAge, '3 days')
+  assert.equal(patchRule?.minimumReleaseAge, '7 days')
 
   const minorRule = preset.packageRules.find(
     (r) => r.matchUpdateTypes?.includes('minor') && r.automerge === true && !r.matchPackageNames,
   )
   assert.equal(minorRule?.automergeType, 'branch')
   assert.equal(minorRule?.groupSlug, 'automerge')
-  assert.equal(minorRule?.minimumReleaseAge, '3 days')
+  assert.equal(minorRule?.minimumReleaseAge, '7 days')
   assert.ok(minorRule?.matchCurrentVersion?.startsWith('!'))
 
   const guardRules = preset.packageRules.filter((r) => r.automerge === false)
@@ -398,7 +412,7 @@ test('Renovate automerge-python preset whitelists pip_requirements only', () => 
         r.matchManagers[0] === 'pip_requirements' &&
         r.automergeType === 'branch' &&
         r.groupSlug === 'automerge' &&
-        r.minimumReleaseAge === '3 days',
+        r.minimumReleaseAge === '7 days',
     ),
   )
 })

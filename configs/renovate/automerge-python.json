@@ -10,24 +10,24 @@
   "prCreation": "not-pending",
   "packageRules": [
     {
-      "description": "Automerge safe Python pip_requirements patch updates (including 0.x) after a 3-day cooldown on repos with full Python CI",
+      "description": "Automerge safe Python pip_requirements patch updates (including 0.x) after a 7-day cooldown on repos with full Python CI",
       "matchManagers": ["pip_requirements"],
       "matchUpdateTypes": ["patch"],
       "groupName": "safe minor and patch dependencies",
       "groupSlug": "automerge",
-      "minimumReleaseAge": "3 days",
+      "minimumReleaseAge": "7 days",
       "dependencyDashboardApproval": false,
       "automerge": true,
       "automergeType": "branch"
     },
     {
-      "description": "Automerge safe Python pip_requirements minor updates (>= 1.0.0) after a 3-day cooldown on repos with full Python CI",
+      "description": "Automerge safe Python pip_requirements minor updates (>= 1.0.0) after a 7-day cooldown on repos with full Python CI",
       "matchManagers": ["pip_requirements"],
       "matchUpdateTypes": ["minor"],
       "matchCurrentVersion": "!/^[~^]?v?0\\./",
       "groupName": "safe minor and patch dependencies",
       "groupSlug": "automerge",
-      "minimumReleaseAge": "3 days",
+      "minimumReleaseAge": "7 days",
       "dependencyDashboardApproval": false,
       "automerge": true,
       "automergeType": "branch"

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Increase third-party `minimumReleaseAge` cooldown from `3 days` to `7 days` in `configs/renovate/automerge.json` and `configs/renovate/automerge-python.json` (keeping `@nlabrazi/*` at `0 days`) to strengthen supply-chain protection alongside weekly Monday Renovate runs
+- Enable dashboard-approved manual `lockFileMaintenance` (for controlled transitive lockfile refreshes without bypassing the 7-day automerge quarantine) and immediate manual `vulnerabilityAlerts` PRs (`security` label, `minimumReleaseAge: null`, `automerge: false`) in `configs/renovate/base.json`
+
 ### Fixed
 
 - Pin `"constraints": { "npm": "^11.20.0" }` in `configs/renovate/base.json` so self-hosted Renovate uses npm 11 (aligned with Jenkins `node:26`) instead of auto-upgrading to `npm@12.x`, preventing Arborist lockfile desyncs (`EUSAGE` missing nested dependencies) and `EALLOWREMOTE` regressions
