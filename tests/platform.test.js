@@ -249,6 +249,8 @@ test('Renovate base preset defines @nlabrazi and vitest grouping, rangeStrategy 
   assert.deepEqual(preset.baseBranchPatterns, ['staging'])
   assert.equal(preset.dependencyDashboard, true)
   assert.equal(preset.dependencyDashboardApproval, true)
+  assert.equal(preset.minimumReleaseAge, '7 days')
+  assert.equal(preset.internalChecksFilter, 'strict')
   assert.equal(preset.rangeStrategy, 'bump')
   assert.equal(preset.constraints?.npm, '^11.20.0')
   assert.equal(preset.automerge, false)
@@ -268,7 +270,12 @@ test('Renovate base preset defines @nlabrazi and vitest grouping, rangeStrategy 
   })
   assert.equal(preset.npmrc, '@nlabrazi:registry=https://npm.pkg.github.com/\nallow-remote=all')
   assert.ok(Array.isArray(preset.packageRules))
-  assert.ok(preset.packageRules.some((rule) => rule.matchPackageNames?.includes('@nlabrazi/**')))
+  assert.ok(
+    preset.packageRules.some(
+      (rule) =>
+        rule.matchPackageNames?.includes('@nlabrazi/**') && rule.minimumReleaseAge === '0 days',
+    ),
+  )
   assert.ok(
     preset.packageRules.some(
       (rule) =>

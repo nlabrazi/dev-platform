@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Enforce global third-party 7-day supply-chain cooldown (`minimumReleaseAge: "7 days"`, `internalChecksFilter: "strict"`) in `configs/renovate/base.json` so manual repositories and major/non-automerge updates also respect the 7-day maturity window (keeping internal `@nlabrazi/**` at `0 days` and `vulnerabilityAlerts` immediate with `minimumReleaseAge: null`)
 - Increase third-party `minimumReleaseAge` cooldown from `3 days` to `7 days` in `configs/renovate/automerge.json` and `configs/renovate/automerge-python.json` (keeping `@nlabrazi/*` at `0 days`) to strengthen supply-chain protection alongside weekly Monday Renovate runs
 - Enable dashboard-approved manual `lockFileMaintenance` (for controlled transitive lockfile refreshes without bypassing the 7-day automerge quarantine) and immediate manual `vulnerabilityAlerts` PRs (`security` label, `minimumReleaseAge: null`, `automerge: false`) in `configs/renovate/base.json`
 
