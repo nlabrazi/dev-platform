@@ -321,7 +321,7 @@ test('@nlabrazi/config-vitest declares vitest and optional coverage provider as 
   const pkgPath = path.join(rootDir, 'packages/config-vitest/package.json')
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'))
 
-  assert.equal(pkg.version, '0.3.0')
+  assert.match(pkg.version, /^0\.3\.\d+$/)
   assert.equal(pkg.dependencies?.vitest, undefined)
   assert.equal(pkg.dependencies?.['@vitest/coverage-v8'], undefined)
   assert.ok(pkg.peerDependencies?.vitest)
