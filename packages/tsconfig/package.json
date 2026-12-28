@@ -1,6 +1,6 @@
 {
   "name": "@nlabrazi/tsconfig",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared TypeScript configurations (base, Node, Nuxt) and bundled TypeScript compiler",
   "type": "module",
   "repository": {
@@ -22,6 +22,6 @@
     "registry": "https://npm.pkg.github.com"
   },
   "dependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }
